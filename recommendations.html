@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Crop Recommendations - SeedSense</title>
+    <link rel="stylesheet" href="Demo.css">
+</head>
+<body class="recommendations-page-body" data-page-title-key="recoTitle">
+
+    <div class="language-switcher">
+        <select id="language-switcher">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="or">ଓଡ଼ିଆ</option>
+            <option value="mr">मराठी</option>
+            <option value="bn">বাংলা</option>
+        </select>
+    </div>
+
+    <main class="reco-layout-redesigned">
+        <section class="reco-main-content">
+            <div id="crop-details-placeholder">
+                <h2 data-translate="welcomeToAI">Welcome to SeedSense AI</h2>
+                <p data-translate="loadingReco">Your personalized crop recommendations are loading. Please wait a moment...</p>
+                <div class="spinner"></div>
+            </div>
+
+            <div id="crop-details-content" style="display: none;">
+                <img id="detail-image" src="" alt="Image of a crop">
+                <h1 id="detail-name"></h1>
+                
+                <div class="detail-cards-container">
+                    <div class="detail-card">
+                        <h3 data-translate="harvestTime">Harvest Time</h3>
+                        <p id="detail-harvest"></p>
+                    </div>
+                    <div class="detail-card">
+                        <h3 data-translate="mandiPrice">Local Mandi Price</h3>
+                        <p id="detail-price"></p>
+                    </div>
+                </div>
+               <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fertilizer & Nutrient Calculator</title>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;margin:0;padding:20px;background:#f7fafc}
+    .container{max-width:980px;margin:0 auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+    h1{margin:0 0 8px;font-size:20px}
+    label{display:block;font-size:13px;margin-top:10px}
+    input[type=number], select{width:100%;padding:8px;border:1px solid #d1d5db;border-radius:6px;margin-top:6px}
+    .row{display:flex;gap:12px}
+    .col{flex:1}
+    .small{width:110px}
+    .controls{display:flex;gap:8px;margin-top:12px}
+    button{padding:8px 12px;border:0;border-radius:6px;background:#0ea5a4;color:white;cursor:pointer}
+    button.secondary{background:#64748b}
+    .result{margin-top:18px;background:#f1f5f9;padding:12px;border-radius:8px}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{padding:8px;border-bottom:1px solid #e6edf3;text-align:left}
+    .muted{color:#6b7280;font-size:13px}
+    .checkboxes{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .checkboxes label{display:flex;align-items:center;gap:6px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Fertilizer & Nutrient Calculator</h1>
+
+    <div style="margin-top:14px">
+      <label>Crop</label>
+      <select id="cropSelect"></select>
+
+      <div class="row" style="margin-top:8px">
+        <div class="col">
+          <label>Area</label>
+          <input id="areaInput" type="number" step="0.01" value="1" />
+        </div>
+        <div class="small">
+          <label>Unit</label>
+          <select id="areaUnit"><option value="ha">ha</option><option value="acre">acre</option></select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col">
+          <label>Soil N (kg/ha)</label>
+          <input id="soilN" type="number" step="0.1" value="50" />
+        </div>
+        <div class="col">
+          <label>Soil P2O5 (kg/ha)</label>
+          <input id="soilP" type="number" step="0.1" value="15" />
+        </div>
+        <div class="col">
+          <label>Soil K2O (kg/ha)</label>
+          <input id="soilK" type="number" step="0.1" value="100" />
+        </div>
+      </div>
+
+      <label style="margin-top:12px">Use fertilizers</label>
+      <div class="checkboxes">
+        <label><input type="checkbox" id="fUrea" checked /> Urea (46% N)</label>
+        <label><input type="checkbox" id="fDAP" checked /> DAP (18% N, 46% P2O5)</label>
+        <label><input type="checkbox" id="fSSP" /> SSP (0% N, 16% P2O5)</label>
+        <label><input type="checkbox" id="fMOP" checked /> MOP (60% K2O)</label>
+      </div>
+
+      <div class="controls">
+        <button id="calcBtn">Calculate</button>
+        <button id="csvBtn" class="secondary">Download CSV</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+      </div>
+
+      <div id="result" class="result" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    // --- Data ---
+    const DEFAULT_CROPS = {
+      "Wheat": { N: 120, P2O5: 60, K2O: 40 },
+      "Rice": { N: 150, P2O5: 60, K2O: 40 },
+      "Maize": { N: 160, P2O5: 60, K2O: 60 },
+      "Cotton": { N: 120, P2O5: 60, K2O: 60 },
+      "Soybean": { N: 20, P2O5: 40, K2O: 40 }
+    };
+
+    const FERTILIZERS = {
+      Urea: { N: 46, P2O5: 0, K2O: 0 },
+      DAP: { N: 18, P2O5: 46, K2O: 0 },
+      SSP: { N: 0, P2O5: 16, K2O: 0 },
+      MOP: { N: 0, P2O5: 0, K2O: 60 }
+    };
+
+    // --- Utilities ---
+    function round(v, d=2){return Math.round((v+Number.EPSILON)*Math.pow(10,d))/Math.pow(10,d)}
+
+    function areaToHa(area, unit){
+      return unit === 'ha' ? Number(area) : Number(area) * 0.404686;
+    }
+
+    function fertilizerKgForN(needN, fertName){
+      const comp = FERTILIZERS[fertName];
+      if(!comp || comp.N === 0) return 0;
+      return needN / (comp.N/100);
+    }
+    function fertilizerKgForP(needP, fertName){
+      const comp = FERTILIZERS[fertName];
+      if(!comp || comp.P2O5 === 0) return 0;
+      return needP / (comp.P2O5/100);
+    }
+    function fertilizerKgForK(needK, fertName){
+      const comp = FERTILIZERS[fertName];
+      if(!comp || comp.K2O === 0) return 0;
+      return needK / (comp.K2O/100);
+    }
+
+    // --- UI wiring ---
+    const cropSelect = document.getElementById('cropSelect');
+    const areaInput = document.getElementById('areaInput');
+    const areaUnit = document.getElementById('areaUnit');
+    const soilN = document.getElementById('soilN');
+    const soilP = document.getElementById('soilP');
+    const soilK = document.getElementById('soilK');
+    const fUrea = document.getElementById('fUrea');
+    const fDAP = document.getElementById('fDAP');
+    const fSSP = document.getElementById('fSSP');
+    const fMOP = document.getElementById('fMOP');
+    const calcBtn = document.getElementById('calcBtn');
+    const resultDiv = document.getElementById('result');
+    const csvBtn = document.getElementById('csvBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    // populate crops
+    Object.keys(DEFAULT_CROPS).forEach(c=>{
+      const opt = document.createElement('option'); opt.value=c; opt.textContent=c; cropSelect.appendChild(opt);
+    });
+
+    function calculatePlan(){
+      const crop = cropSelect.value;
+      const areaValue = Number(areaInput.value) || 0;
+      const ha = areaToHa(areaValue, areaUnit.value);
+      const needs = DEFAULT_CROPS[crop] || {N:0,P2O5:0,K2O:0};
+
+      // per-ha deficits
+      const defN = Math.max(0, needs.N - Number(soilN.value));
+      const defP = Math.max(0, needs.P2O5 - Number(soilP.value));
+      const defK = Math.max(0, needs.K2O - Number(soilK.value));
+
+      const totals = { deficitN: round(defN * ha,3), deficitP: round(defP * ha,3), deficitK: round(defK * ha,3) };
+
+      const plan = { area_ha: round(ha,3), crop, totals, details: {} };
+
+      // Allocate P first (DAP preferred if selected)
+      let remainingP = totals.deficitP;
+      if(remainingP > 0){
+        if(fDAP.checked){
+          const dapKg = fertilizerKgForP(remainingP, 'DAP');
+          plan.details.DAP_for_P = round(dapKg,2);
+        } else if(fSSP.checked){
+          const sspKg = fertilizerKgForP(remainingP, 'SSP');
+          plan.details.SSP_for_P = round(sspKg,2);
+        } else {
+          plan.details.P_note = 'No P fertilizer selected.';
+        }
+      }
+
+      // N credit from DAP used for P
+      let N_credit_from_P = 0;
+      if(plan.details.DAP_for_P){
+        N_credit_from_P = plan.details.DAP_for_P * (FERTILIZERS.DAP.N/100);
+      }
+      plan.N_credit_from_P = round(N_credit_from_P,2);
+
+      // Remaining N
+      let remainingN = Math.max(0, totals.deficitN - N_credit_from_P);
+      if(remainingN > 0){
+        if(fUrea.checked){
+          const ureaKg = fertilizerKgForN(remainingN, 'Urea');
+          plan.details.Urea_for_N = round(ureaKg,2);
+        } else if(fDAP.checked){
+          const dapForN = fertilizerKgForN(remainingN, 'DAP');
+          plan.details.DAP_extra_for_N = round(dapForN,2);
+          plan.details.N_note = 'Urea not selected; extra DAP used for N.';
+        } else {
+          plan.details.N_note = 'No N fertilizer selected.';
+        }
+      }
+
+      // K allocation
+      if(totals.deficitK > 0){
+        if(fMOP.checked){
+          const mopKg = fertilizerKgForK(totals.deficitK, 'MOP');
+          plan.details.MOP_for_K = round(mopKg,2);
+        } else {
+          plan.details.K_note = 'No K fertilizer selected.';
+        }
+      }
+
+      return plan;
+    }
+
+    function renderPlan(plan){
+      const r = [];
+      r.push(<strong>Crop:</strong> ${plan.crop} &nbsp; <span class="muted">(Area = ${plan.area_ha} ha)</span>);
+      r.push('<div style="margin-top:8px"><strong>Deficits (total for area)</strong>');
+      r.push('<table><tr><th>Parameter</th><th>Kg</th></tr>');
+      r.push(<tr><td>N (kg)</td><td>${plan.totals.deficitN}</td></tr>);
+      r.push(<tr><td>P2O5 (kg)</td><td>${plan.totals.deficitP}</td></tr>);
+      r.push(<tr><td>K2O (kg)</td><td>${plan.totals.deficitK}</td></tr>);
+      r.push('</table></div>');
+
+      r.push('<div style="margin-top:8px"><strong>Fertilizer plan (approx kg)</strong>');
+      r.push('<table><tr><th>Fertilizer</th><th>Kg</th></tr>');
+      const det = plan.details;
+      const keys = ['DAP_for_P','SSP_for_P','Urea_for_N','DAP_extra_for_N','MOP_for_K'];
+      keys.forEach(k=>{ if(det[k]!==undefined) r.push(<tr><td>${k.replace(/_/g,' ').replace(/for/g,'for')}</td><td>${det[k]}</td></tr>); });
+      if(det.N_note) r.push(<tr><td colspan="2">${det.N_note}</td></tr>);
+      if(det.P_note) r.push(<tr><td colspan="2">${det.P_note}</td></tr>);
+      if(det.K_note) r.push(<tr><td colspan="2">${det.K_note}</td></tr>);
+      r.push('</table></div>');
+
+      if(plan.N_credit_from_P) r.push(<div style="margin-top:8px" class="muted">N credit from P fertilizer: ${plan.N_credit_from_P} kg</div>);
+
+      resultDiv.innerHTML = r.join('');
+    }
+
+    calcBtn.addEventListener('click', ()=>{
+      const plan = calculatePlan();
+      renderPlan(plan);
+    });
+
+    csvBtn.addEventListener('click', ()=>{
+      const plan = calculatePlan();
+      const rows = [];
+      rows.push(['Crop', plan.crop]);
+      rows.push(['Area (ha)', plan.area_ha]);
+      rows.push([]);
+      rows.push(['Deficit', 'Kg']);
+      rows.push(['N', plan.totals.deficitN]);
+      rows.push(['P2O5', plan.totals.deficitP]);
+      rows.push(['K2O', plan.totals.deficitK]);
+      rows.push([]);
+      rows.push(['Fertilizer', 'Kg']);
+      const det = plan.details;
+      Object.keys(det).forEach(k=> rows.push([k, det[k]]));
+      const csv = rows.map(r=> r.join(',')).join('\n');
+      const blob = new Blob([csv], {type:'text/csv'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download = ${plan.crop}-fertilizer-plan.csv; a.click(); URL.revokeObjectURL(url);
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      areaInput.value = 1; areaUnit.value='ha'; soilN.value=50; soilP.value=15; soilK.value=100; fUrea.checked=true; fDAP.checked=true; fSSP.checked=false; fMOP.checked=true; resultDiv.innerHTML='';
+    });
+
+    // initial render
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const initialPlan = calculatePlan(); renderPlan(initialPlan);
+    });
+  </script>
+</body>
+</html>
+
+
+                <h2 data-translate="cultivationProcedure">Cultivation Procedure</h2>
+                <ol id="detail-steps"></ol>
+            </div>
+        </section>
+
+        <aside class="reco-sidebar-redesigned">
+            <div class="reco-header">
+                <a href="dashboard.html" class="back-link" data-translate="changeLocation">← Change Location</a>
+                <h2><span data-translate="analysisFor">Analysis for</span> <span id="location-name">...</span></h2>
+            </div>
+
+            <div class="info-card" id="weather-card">
+                <h3 data-translate="currentWeather">Current Weather</h3>
+                <div id="weather-info"><p data-translate="fetching">Fetching...</p></div>
+            </div>
+
+            <div class="info-card" id="soil-card">
+                <h3 data-translate="soilProfile">Soil Profile</h3>
+                <div id="soil-info"><p data-translate="analyzing">Analyzing...</p></div>
+            </div>
+
+            <div class="info-card" id="crops-card">
+                <h3 data-translate="top5Reco">Top 5 Recommendations</h3>
+                <div id="crop-list">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <script src="red.js"></script>
+    <script src="translations.js"></script>
+    <script src="language.js"></script>
+
+    <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js" defer></script>
+<script src="https://files.bpcontent.cloud/2025/09/19/18/20250919185659-2LJHXNTQ.js" defer></script>
+  <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js" defer></script>
+    <script src="https://files.bpcontent.cloud/2025/09/19/18/20250919185659-2LJHXNTQ.js" defer></script>
+ <script src="red.js"></script>
+    <script src="translations.js"></script>
+    <script src="language.js"></script>
+
+</body>
+</html>

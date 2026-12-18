@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to SeedSense</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="Demo.css">
+    
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body data-page-title-key="welcomeToSeedSense">
+    <div class="language-switcher">
+        <select id="language-switcher">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="or">ଓଡ଼ିଆ</option>
+            <option value="mr">मराठी</option>
+            <option value="bn">বাংলা</option>
+        </select>
+    </div>
+
+    <main class="container">
+        <div class="info-panel">
+            <h1 data-translate="growSmarterHeading">GROW SMARTER <br> HARVEST MORE <br> PROFIT</h1>
+            <p data-translate="unlockPotential">Unlock your land's potential</p>
+        </div>
+
+        <div class="form-panel">
+            <div class="logo-container">
+                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTRjODNkIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyIDExLjA4VjEyYTggOCAwIDEgMS01LjkyLTcuNzQiLz48cGF0aCBkPSJNMjIgNGwtMTAgMTAtNC00Ii8+PC9zdmc+" alt="SeedSanse Logo">
+                <span>SeedSense</span>
+            </div>
+
+            <h2 data-translate="welcomeToSeedSense">Welcome to SeedSense</h2>
+            <p class="subtitle" data-translate="aiPowered">AI-powered crop recommendations</p>
+
+            <form id="signup-form">
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Email" data-translate="emailPlaceholder" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" name="password" placeholder="Password" data-translate="passwordPlaceholder" required>
+                </div>
+
+                <div class="options-group">
+                    <label for="remember">
+                        <input type="checkbox" id="remember" name="remember">
+                        <span data-translate="rememberMe">Remember for 30 days</span>
+                    </label>
+                    <a href="#" data-translate="forgotPassword">Forgot Password</a>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span data-translate="signUp">Sign Up</span>
+                    <span class="arrow-circle">
+                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </span>
+                </button>
+            </form>
+
+            <p class="login-link"><span data-translate="alreadyHaveAccount">Already have an account?</span> <a href="#" data-translate="login">Login</a></p>
+            
+            <div class="separator" data-translate="orSeparator">or</div>
+            
+            <div class="google-btn-container">
+                <div id="g_id_onload" data-client_id="371227486072-tl28cgogh5923g1mm6soceti0lcu93vu.apps.googleusercontent.com" data-context="signin" data-ux_mode="popup" data-callback="handleCredentialResponse" data-auto_prompt="false"></div>
+                <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline" data-text="signin_with" data-size="large" data-logo_alignment="left"></div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="Demo.js"></script>
+    <script src="translations.js"></script>
+    <script src="language.js"></script>
+</body>
+</html>
